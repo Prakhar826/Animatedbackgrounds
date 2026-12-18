@@ -260,6 +260,7 @@ jobs:
           rsync -a --delete \
             --exclude='/.git/' \
             --exclude='/.github/' \
+            --exclude='/site-tools/' \
             --exclude='/.gitignore' \
             --exclude='/assets/js/app.js' \
             --exclude='/assets/css/app.css' \
