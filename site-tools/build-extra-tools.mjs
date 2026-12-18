@@ -146,16 +146,6 @@ for(var file of htmlFiles){
   }
   if(html!==before){fs.writeFileSync(file,html);navChanged++;}
 }
-var homeFile=path.join(dist,'index.html');
-if(fs.existsSync(homeFile)){
-  var homeHtml=fs.readFileSync(homeFile,'utf8');
-  var badge='<div class="fazier-home-badge" style="display:flex;justify-content:center;align-items:center;margin:14px auto 18px;padding:4px 0"><a href="https://fazier.com/launches/animatedbackgrounds.me" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" loading="lazy" decoding="async" style="display:block;width:120px;max-width:100%;height:auto"></a></div>';
-  if(!homeHtml.includes('fazier.com/launches/animatedbackgrounds.me')){
-    if(!homeHtml.includes('<footer class="app-footer">')) throw new Error('Could not find the homepage footer for the Fazier badge.');
-    homeHtml=homeHtml.replace('<footer class="app-footer">','<footer class="app-footer">\n          '+badge);
-    fs.writeFileSync(homeFile,homeHtml);
-  }
-}
 var sitemap=path.join(dist,'sitemap.xml');
 if(fs.existsSync(sitemap)){
   var xml=fs.readFileSync(sitemap,'utf8');
