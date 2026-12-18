@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'animatedbackgrounds-deploy-ready-secure.zip'
+      - 'site-tools/**'
       - '.github/workflows/deploy-package.yml'
       - 'assets/js/app.js'
       - 'assets/css/app.css'
@@ -232,6 +233,25 @@ jobs:
           fs.writeFileSync(robotsFile, robots);
           console.log('Set search and requests pages to noindex, follow and removed their robots.txt crawl blocks.');
           NODE
+
+      - name: Build crawlable SEO browser tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIST="$RUNNER_TEMP/animatedbackgrounds-site/dist"
+          node "$GITHUB_WORKSPACE/site-tools/build-extra-tools.mjs" "$DIST"
+          node --check "$DIST/assets/js/free-tools.js"
+          test -s "$DIST/free-tools/index.html"
+          test -s "$DIST/css-animation-generator/index.html"
+          test -s "$DIST/css-grid-generator/index.html"
+          test -s "$DIST/css-box-shadow-generator/index.html"
+          test -s "$DIST/css-gradient-generator/index.html"
+          test -s "$DIST/random-color-generator/index.html"
+          test -s "$DIST/color-name-finder/index.html"
+          test -s "$DIST/hex-to-rgb/index.html"
+          test -s "$DIST/cubic-bezier-generator/index.html"
+          grep -q 'https://animatedbackgrounds.me/free-tools/' "$DIST/sitemap.xml"
+          echo "Verified tool pages and sitemap entries."
 
       - name: Replace old published files with the fresh static build
         shell: bash
