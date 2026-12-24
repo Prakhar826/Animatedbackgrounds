@@ -2610,6 +2610,16 @@
     }).catch(() => {});
   }
   initNewsletterSink();
+
+  // Site-wide GetUsers listing link (shared across all pages using the app shell).
+  if (!document.querySelector('footer[data-getusers-footer]')) {
+    const getUsersFooter = document.createElement('footer');
+    getUsersFooter.className = 'app-footer';
+    getUsersFooter.setAttribute('data-getusers-footer', '');
+    getUsersFooter.innerHTML = '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a>';
+    document.body.appendChild(getUsersFooter);
+  }
+
   const route = document.body.dataset.route;
   if (route === 'spa') {
     history.replaceState({ spa: true }, '', location.href);
