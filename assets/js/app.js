@@ -2612,13 +2612,21 @@
   }
   initNewsletterSink();
 
-  // Add partner badges inside the existing footer (never create a second footer).
+  // Animated partner badge rail inside the existing footer.
   const existingFooter = document.querySelector('footer.app-footer');
   if (existingFooter && !existingFooter.querySelector('[data-partner-badges]')) {
     const badgeRow = document.createElement('div');
     badgeRow.className = 'footer-badges';
     badgeRow.setAttribute('data-partner-badges', '');
-    badgeRow.innerHTML = [
+
+    const viewport = document.createElement('div');
+    viewport.className = 'footer-badges__viewport';
+    viewport.setAttribute('aria-label', 'Project listings and featured badges');
+
+    const track = document.createElement('div');
+    track.className = 'footer-badges__track';
+
+    const badges = [
       '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a>',
       '<a href="https://programmerneeds.com/tools/animated-backgrounds?utm_source=maker-site&amp;utm_medium=badge&amp;utm_campaign=animated-backgrounds" target="_blank" rel="noopener"><img src="https://programmerneeds.com/api/badge/animated-backgrounds?v=10" alt="Find Animated Backgrounds on ProgrammerNeeds" width="220" height="54"></a>',
       '<a href="https://publishyoursaas.com/listing/animatedbackgrounds-me" target="_blank" rel="noopener" data-publishyoursaas-badge="animatedbackgrounds-me"><img src="https://publishyoursaas.com/publishyoursaas-badge.svg" alt="Animated Backgrounds is listed on publishyoursaas" width="240" height="60"></a>',
@@ -2626,8 +2634,20 @@
       '<a href="https://dropyoururl.app/p/animatedbackgrounds?ref=piSrI5vBDluA0qO0" target="_blank" rel="noopener" title="Dropped on dropyoururl"><img src="https://dropyoururl.app/badge/piSrI5vBDluA0qO0.svg" alt="Dropped on dropyoururl" width="168" height="48" style="display:inline-block"></a>',
       '<a href="https://lemonlaunch.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://lemonlaunch.dev/badge/lemonlaunch-badge-light.svg" alt="Featured on LemonLaunch" width="188" height="56"></a>',
       '<a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured&#0032;on&#0032;neeed.directory" width="139" height="20"></a>',
-      '<a href="https://macpip.com/apps/animated-bg?ref=badge"><img src="https://macpip.com/badge/animated-bg.svg" height="58" alt="Listed on MacPip"></a>'
-    ].join('');
+      '<a href="https://macpip.com/apps/animated-bg?ref=badge"><img src="https://macpip.com/badge/animated-bg.svg" height="58" alt="Listed on MacPip"></a>',
+      '<a href="https://ailaun.ch/projects/animated-backgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://ailaun.ch/ailaunch/images/badges/featured-on-light.svg" alt="Featured on AI Launch" style="height:44px;width:auto"/></a>'
+    ];
+
+    const group = document.createElement('div');
+    group.className = 'footer-badges__group';
+    group.innerHTML = badges.join('');
+    const duplicateGroup = group.cloneNode(true);
+    duplicateGroup.setAttribute('aria-hidden', 'true');
+    duplicateGroup.querySelectorAll('a').forEach(link => link.setAttribute('tabindex', '-1'));
+
+    track.append(group, duplicateGroup);
+    viewport.appendChild(track);
+    badgeRow.appendChild(viewport);
     existingFooter.appendChild(badgeRow);
   }
 
