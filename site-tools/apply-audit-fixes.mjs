@@ -82,7 +82,7 @@ for (const file of htmlFiles) {
 
 let privacy = requiredFile(privacyFile, 'privacy policy');
 privacy = privacy.replace(
-  /<h2>View &amp; like counters<\\/h2><p>[\\s\\S]*?<\\/p>/i,
+  /<h2>View &amp; like counters<\/h2><p>[\s\S]*?<\/p>/i,
   '<h2>View &amp; like counters</h2><p>To show how many times a background was viewed or liked, the site sends a counter request to the Abacus counter service. The public number shown on the site is an aggregate total and is not linked to a visitor account. As with other web requests, the counter provider may receive technical request metadata such as an IP address and user-agent to route, rate-limit and protect the request. No email address is sent with a counter request.</p>'
 );
 const privacyExtra = [
