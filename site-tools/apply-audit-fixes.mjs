@@ -26,27 +26,27 @@ function walk(dir) {
 }
 function setMeta(html, attribute, name, value) {
   const escaped = value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  const re = new RegExp('<meta\\\\b(?=[^>]*\\\\b' + attribute + '\\\\s*=\\\\s*["\\']' + name + '["\\'])[^>]*>', 'i');
+  const re = new RegExp('<meta\\b(?=[^>]*\\b' + attribute + '\\s*=\\s*["\']' + name + '["\'])[^>]*>', 'i');
   if (!re.test(html)) return html;
   return html.replace(re, tag => {
-    const content = /\\bcontent\\s*=\\s*(["'])[^"']*\\1/i;
-    return content.test(tag) ? tag.replace(content, 'content="' + escaped + '"') : tag.replace(/\\s*\\/?>$/, ' content="' + escaped + '">');
+    const content = /\bcontent\s*=\s*(["'])[^"']*\1/i;
+    return content.test(tag) ? tag.replace(content, 'content="' + escaped + '"') : tag.replace(/\s*\/?>$/, ' content="' + escaped + '">');
   });
 }
 function setCanonical(html, url) {
-  return html.replace(/<link\\b(?=[^>]*\\brel\\s*=\\s*["']canonical["'])[^>]*>/i, '<link rel="canonical" href="' + url + '">');
+  return html.replace(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/i, '<link rel="canonical" href="' + url + '">');
 }
 
 let home = requiredFile(homeFile, 'homepage');
 const homeTitle = '650+ Free Animated Backgrounds | Animated Backgrounds';
 if (homeTitle.length < 50 || homeTitle.length > 60) throw new Error('Homepage SEO title must remain 50–60 characters.');
-home = home.replace(/<title>[\\s\\S]*?<\\/title>/i, '<title>' + homeTitle + '</title>');
+home = home.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + homeTitle + '</title>');
 home = setMeta(home, 'property', 'og:title', homeTitle);
-home = home.replace(/<p class="discover-count">Discover\\s+\\d+\\s+Backgrounds<\\/p>/i,
+home = home.replace(/<p class="discover-count">Discover\s+\d+\s+Backgrounds<\/p>/i,
   '<h1 class="discover-count">Discover 650+ Free Animated Backgrounds</h1>');
 home = home.replace(/<section class="section" id="trending">/i,
   '<section class="section" id="trending"><h2 class="sr-only">Trending animated backgrounds</h2>');
-home = home.replace(/<h4 class="side-title">([\\s\\S]*?)<\\/h4>/gi, '<p class="side-title">$1</p>');
+home = home.replace(/<h4 class="side-title">([\s\S]*?)<\/h4>/gi, '<p class="side-title">$1</p>');
 
 const firstThumb = home.indexOf('class="bg-thumb"');
 if (firstThumb >= 0) {
@@ -54,14 +54,14 @@ if (firstThumb >= 0) {
   const imgEnd = imgStart >= 0 ? home.indexOf('>', imgStart) : -1;
   if (imgStart >= 0 && imgEnd >= 0) {
     let tag = home.slice(imgStart, imgEnd + 1);
-    tag = tag.replace(/\\sloading\\s*=\\s*["'][^"']*["']/i, '');
-    tag = tag.replace(/\\sfetchpriority\\s*=\\s*["'][^"']*["']/i, '');
+    tag = tag.replace(/\sloading\s*=\s*["'][^"']*["']/i, '');
+    tag = tag.replace(/\sfetchpriority\s*=\s*["'][^"']*["']/i, '');
     tag = tag.replace(/>$/, ' fetchpriority="high">');
     home = home.slice(0, imgStart) + tag + home.slice(imgEnd + 1);
-    const src = tag.match(/\\bsrc\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    const src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
     if (src && !/rel=["']preload["'][^>]+as=["']image["']/i.test(home)) {
-      home = home.replace(/<\\/head>/i,
-        '  <link rel="preload" as="image" href="' + src.replace(/&/g, '&amp;') + '" fetchpriority="high">\\n</head>');
+      home = home.replace(/<\/head>/i,
+        '  <link rel="preload" as="image" href="' + src.replace(/&/g, '&amp;') + '" fetchpriority="high">\n</head>');
     }
   }
 }
@@ -72,8 +72,8 @@ let labelledHoneypots = 0;
 for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
   const before = html;
-  html = html.replace(/<input\\b(?=[^>]*\\bname=["']website["'])[^>]*>/gi, tag => {
-    if (/\\baria-label\\s*=/.test(tag) || /\\btitle\\s*=/.test(tag)) return tag;
+  html = html.replace(/<input\b(?=[^>]*\bname=["']website["'])[^>]*>/gi, tag => {
+    if (/\baria-label\s*=/.test(tag) || /\btitle\s*=/.test(tag)) return tag;
     labelledHoneypots++;
     return tag.replace(/>$/, ' aria-label="Spam-prevention field; leave this field empty">');
   });
@@ -90,7 +90,7 @@ const privacyExtra = [
   "<h2>Your privacy rights and withdrawing consent</h2><p>Where applicable law grants these rights, you may request access to, correction of or deletion of personal information, restriction of or objection to processing, and a copy of information you provided. You may withdraw consent at any time: use the unsubscribe link in any newsletter, or email us for help with a privacy request. Withdrawal does not affect processing that took place before withdrawal. You may also complain to the data protection supervisory authority in your country of residence, place of work or the place of an alleged infringement.</p>",
   "<h2>Providing information and statutory requirements</h2><p>You do not have to provide personal information to browse the public background library. An email address is required only when you choose to subscribe or contact us, and is not a statutory or contractual requirement for ordinary browsing. If you choose not to provide it, we cannot send the newsletter or reply by email.</p>",
   "<h2>Privacy requests</h2><p>Send requests to <a href='mailto:owner@animatedbackgrounds.me?subject=Privacy%20request'>owner@animatedbackgrounds.me</a> with the subject “Privacy request”. Where GDPR response deadlines apply, we will respond without undue delay and normally within one month; where the law permits an extension for complex or numerous requests, we will explain the extension within the initial period.</p>"
-].join('\\n');
+].join('\n');
 if (!privacy.includes('Controller and contact details')) {
   const articleEnd = privacy.lastIndexOf('</article>');
   if (articleEnd < 0) throw new Error('Could not locate the privacy policy article end.');
@@ -100,15 +100,15 @@ write(privacyFile, privacy);
 
 function makePage(template, title, description, route, body) {
   let html = template;
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, '<title>' + title + '</title>');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>');
   html = setMeta(html, 'name', 'description', description);
   html = setMeta(html, 'property', 'og:title', title);
   html = setMeta(html, 'property', 'og:description', description);
   html = setMeta(html, 'property', 'og:url', site + route);
   html = setCanonical(html, site + route);
   const main = '<main id="view" class="view" tabindex="-1"><article class="page prose">' + body + '</article></main>';
-  if (!/<main id="view" class="view" tabindex="-1">[\\s\\S]*?<\\/main>/i.test(html)) throw new Error('Page template is missing its main region.');
-  return html.replace(/<main id="view" class="view" tabindex="-1">[\\s\\S]*?<\\/main>/i, main);
+  if (!/<main id="view" class="view" tabindex="-1">[\s\S]*?<\/main>/i.test(html)) throw new Error('Page template is missing its main region.');
+  return html.replace(/<main id="view" class="view" tabindex="-1">[\s\S]*?<\/main>/i, main);
 }
 const template = privacy;
 const termsBody = [
@@ -121,14 +121,14 @@ const termsBody = [
   '<h2>Availability and changes</h2><p>We aim to keep the site available and accurate, but features, background links and counts can change or be temporarily unavailable. We may update or discontinue parts of the site to maintain, secure or improve it.</p>',
   '<h2>Disclaimers and liability</h2><p>The site is provided on an “as is” and “as available” basis. To the extent permitted by applicable law, we disclaim implied warranties and are not responsible for losses caused by third-party content or services, interruptions, or use of backgrounds without checking the creator’s licence. Nothing in these terms excludes a right or liability that applicable law does not allow us to exclude.</p>',
   '<h2>Contact</h2><p><a href="mailto:owner@animatedbackgrounds.me">owner@animatedbackgrounds.me</a></p>'
-].join('\\n');
+].join('\n');
 const accessibilityBody = [
   '<h1>Accessibility Statement</h1><p><i>Last reviewed: ' + today + '</i></p>',
   '<p>AnimatedBackgrounds.me aims to make its background library and tools usable by as many people as possible, including people using keyboards, screen readers, zoom and mobile devices. We use the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA as a design and improvement target. We are not claiming that every page or third-party embed currently conforms.</p>',
   '<h2>Current status</h2><p>We are improving semantic headings, form labels, keyboard access, focus visibility and responsive layouts. Some previews are embedded from CodePen and some advertising or other third-party content is supplied by external providers; we cannot guarantee that those embedded experiences meet the same standard.</p>',
   '<h2>Report an accessibility issue</h2><p>If you encounter a barrier, email <a href="mailto:owner@animatedbackgrounds.me?subject=Accessibility%20feedback">owner@animatedbackgrounds.me</a>. Please include the page URL, what you were trying to do, your browser/device, and any assistive technology involved. We will review the report and work on a practical improvement or alternative where possible.</p>',
   '<h2>Enforcement and scope</h2><p>This statement describes our current efforts; it is not an independent accessibility audit or a certification of legal compliance. The accessibility obligations that apply depend on the service, jurisdiction and any statutory exemptions.</p>'
-].join('\\n');
+].join('\n');
 write(path.join(dist, 'terms', 'index.html'),
   makePage(template, 'Terms of Use | Animated Backgrounds', 'Terms for using AnimatedBackgrounds.me, including third-party backgrounds, creator licences, submissions and site availability.', '/terms/', termsBody));
 write(path.join(dist, 'accessibility', 'index.html'),
@@ -136,16 +136,16 @@ write(path.join(dist, 'accessibility', 'index.html'),
 
 for (const file of walk(dist)) {
   let html = fs.readFileSync(file, 'utf8');
-  html = html.replace(/(<a href="\\/contact\\/">Contact<\\/a>)(?!\\s*<a href="\\/terms\\/")/g,
+  html = html.replace(/(<a href="\/contact\/">Contact<\/a>)(?!\s*<a href="\/terms\/")/g,
     '$1<a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a>');
   write(file, html);
 }
 
 write(path.join(dist, '.well-known', 'security.txt'),
-  'Contact: mailto:owner@animatedbackgrounds.me\\n' +
-  'Expires: 2027-12-24T00:00:00Z\\n' +
-  'Preferred-Languages: en\\n' +
-  'Canonical: https://animatedbackgrounds.me/.well-known/security.txt\\n');
+  'Contact: mailto:owner@animatedbackgrounds.me\n' +
+  'Expires: 2027-12-24T00:00:00Z\n' +
+  'Preferred-Languages: en\n' +
+  'Canonical: https://animatedbackgrounds.me/.well-known/security.txt\n');
 
 const llmsTxt = [
   '# Animated Backgrounds',
@@ -173,7 +173,7 @@ const llmsTxt = [
   '## Site contact',
   '- owner@animatedbackgrounds.me',
   ''
-].join('\\n');
+].join('\n');
 write(path.join(dist, 'llms.txt'), llmsTxt);
 
 const sitemapFile = path.join(dist, 'sitemap.xml');
@@ -186,13 +186,13 @@ function updateSitemap(url, priority) {
     const blockEnd = sitemap.indexOf('</url>', start);
     if (blockStart >= 0 && blockEnd >= 0) {
       let block = sitemap.slice(blockStart, blockEnd + 6);
-      if (/<lastmod>[^<]*<\\/lastmod>/.test(block)) block = block.replace(/<lastmod>[^<]*<\\/lastmod>/, '<lastmod>' + today + '</lastmod>');
+      if (/<lastmod>[^<]*<\/lastmod>/.test(block)) block = block.replace(/<lastmod>[^<]*<\/lastmod>/, '<lastmod>' + today + '</lastmod>');
       else block = block.replace(loc, loc + '<lastmod>' + today + '</lastmod>');
       sitemap = sitemap.slice(0, blockStart) + block + sitemap.slice(blockEnd + 6);
       return;
     }
   }
-  sitemap = sitemap.replace('</urlset>', '<url>' + loc + '<lastmod>' + today + '</lastmod><priority>' + priority + '</priority></url>\\n</urlset>');
+  sitemap = sitemap.replace('</urlset>', '<url>' + loc + '<lastmod>' + today + '</lastmod><priority>' + priority + '</priority></url>\n</urlset>');
 }
 updateSitemap(site + '/', '1.0');
 updateSitemap(site + '/privacy-policy/', '0.3');
@@ -201,7 +201,7 @@ updateSitemap(site + '/accessibility/', '0.3');
 write(sitemapFile, sitemap);
 
 const finalHome = requiredFile(homeFile, 'patched homepage');
-if (!/<h1\\b/.test(finalHome)) throw new Error('Homepage must contain an H1 after audit patching.');
+if (!/<h1\b/.test(finalHome)) throw new Error('Homepage must contain an H1 after audit patching.');
 if (!finalHome.includes('fetchpriority="high"')) throw new Error('Homepage LCP image did not receive high fetch priority.');
 if (!finalHome.includes('650+ Free Animated Backgrounds | Animated Backgrounds')) throw new Error('Homepage title patch failed.');
 for (const route of ['terms/index.html', 'accessibility/index.html', '.well-known/security.txt', 'llms.txt']) {
