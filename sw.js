@@ -22,10 +22,10 @@ async function trim(name, max) {
   const c = await caches.open(name); const keys = await c.keys();
   for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
 }
-async function networkFirst(req, cacheName, fallback) {
+async function networkFirst(req, cacheName, fallback, forceReload = false) {
   const c = await caches.open(cacheName);
   try {
-    const res = await fetch(req);
+    const res = await fetch(req, forceReload ? { cache: 'reload' } : undefined);
     if (res && res.ok) c.put(req, res.clone());
     return res;
   } catch (e) {
@@ -53,7 +53,7 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     // Always check the current app code with the network first. Otherwise a
     // long-lived service-worker cache can keep an old counter implementation.
-    if (url.pathname === '/assets/js/app.js' || url.pathname === '/assets/css/app.css') { e.respondWith(networkFirst(req, CORE)); return; }
+    if (url.pathname === '/assets/js/app.js' || url.pathname === '/assets/css/app.css') { e.respondWith(networkFirst(req, CORE, null, true)); return; }
     if (req.mode === 'navigate') { e.respondWith(networkFirst(req, PAGES, '/offline.html')); return; }
     if (url.pathname === '/data/backgrounds.json' || url.pathname === '/data/stats.json' || url.pathname === '/data/blog.json' || url.pathname === '/data/meta.json') { e.respondWith(networkFirst(req, PAGES)); return; }
     if (url.pathname.startsWith('/assets/shots/')) { e.respondWith(staleWhileRevalidate(req, IMGS, 600)); return; }
