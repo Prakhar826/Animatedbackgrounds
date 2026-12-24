@@ -197,7 +197,7 @@
   /** Screenshot <img>, or a tinted gradient tile when we have no capture yet. */
   function shotHTML(b, { alt = '', cls = '', eager = false } = {}) {
     const src = thumb(b);
-    if (src) return `<img${cls ? ` class="${cls}"` : ''} src="${src}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy" '}decoding="async" width="640" height="360" data-shot="${esc(b.id)}">`;
+    if (src) return `<img${cls ? ` class="${cls}"` : ''} src="${src}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high" ' : 'loading="lazy" '}decoding="async" width="640" height="360" data-shot="${esc(b.id)}">`
     const [a, c] = catTint(b);
     return `<span class="shot-fallback" role="img" aria-label="${esc(alt || b.name)}" style="--fa:${c[0]};--fb:${c[1]}"><i class="fa-solid fa-wand-magic-sparkles"></i></span>`;
   }
@@ -359,12 +359,12 @@
   }
 
   /* ---------------- templates ---------------- */
-  function cardHTML(b) {
+  function cardHTML(b, eager = false) {
     const liked = Likes.has(b.id), n = snapshotLikesOf(b.id), v = snapshotViewsOf(b.id);
     const hot = v >= 500 || n >= 25;
     return `<article class="bg-card" data-id="${esc(b.id)}">
       <a class="bg-thumb" href="/background/${esc(b.id)}/" data-open="${esc(b.id)}" aria-label="Preview ${esc(b.name)}">
-        ${shotHTML(b, { alt: `${b.name} — animated background` })}
+        ${shotHTML(b, { alt: `${b.name} — animated background`, eager })}
         <span class="play"><i class="fa-solid fa-play"></i></span>
         ${hot ? '<span class="badge"><i class="fa-solid fa-fire"></i> Hot</span>' : ''}
       </a>
@@ -502,7 +502,7 @@
   /* ---------------- views ---------------- */
   const view = () => $('#view');
   function setTitle(t, d) {
-    document.title = t ? `${t} · Animated Backgrounds` : 'Animated Backgrounds — 650+ Free CSS & JS Animated Backgrounds';
+    document.title = t ? `${t} · Animated Backgrounds` : '650+ Free Animated Backgrounds | Animated Backgrounds';
     const m = $('meta[name="description"]'); if (m && d) m.setAttribute('content', d);
   }
 
@@ -510,7 +510,7 @@
   function heroHTML() {
     const compact = document.documentElement.classList.contains('compact');
     return `<div class="discover-bar" id="hero-section">
-        <p class="discover-count">Discover ${S.bgs.length} Backgrounds</p>
+        <h1 class="discover-count">Discover ${S.bgs.length} Free Animated Backgrounds</h1>
         <a class="announce-pill" href="/create/" data-link>
           <span class="announce-tag"><i class="fa-solid fa-sparkles fa-wand-magic-sparkles"></i> Studio</span>
           <span>Design &amp; export custom CSS or GIF backgrounds free</span>
@@ -536,7 +536,8 @@
       ${heroHTML()}
 
       <section class="section" id="trending">
-        <div class="bg-grid">${popular.map(cardHTML).join('')}</div>
+        <h2 class="sr-only">Trending animated backgrounds</h2>
+        <div class="bg-grid">${popular.map((b, i) => cardHTML(b, i === 0)).join('')}</div>
       </section>
 
       ${newsletterHTML('/')}
@@ -829,14 +830,14 @@
         <span><i class="fa-solid ${c.icons[0]}" style="color:${has ? 'inherit' : c.color}"></i> ${esc(c.name)}${has ? ' ✓' : ''}</span>
       </label>`;
     }).join('');
-    return `<h4><i class="fa-solid fa-tags" style="color:var(--text-2)"></i> Add this background to a collection</h4>
+    return `<h3><i class="fa-solid fa-tags" style="color:var(--text-2)"></i> Add this background to a collection</h3>
       <p>Pick a collection and send it for review. It is only added after the owner approves it.</p>
       <form class="tag-form" data-tag-form="${esc(b.id)}">
         <div class="tag-choices">${opts}</div>
         <div class="tag-row">
-          <input name="name" maxlength="60" placeholder="Your name (optional)" autocomplete="name">
-          <input name="note" maxlength="200" placeholder="Why does it fit? (optional)">
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input name="name" maxlength="60" placeholder="Your name (optional)" aria-label="Your name (optional)" autocomplete="name">
+          <input name="note" maxlength="200" placeholder="Why does it fit? (optional)" aria-label="Why does it fit? (optional)">
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Spam-prevention field; leave this field empty">
           <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send request</button>
         </div>
         <p class="tag-note"><i class="fa-solid fa-shield-halved"></i> Reviewed by hand — usually within a day. <a href="/requests/" target="_blank" rel="noopener" class="sr-only">Owner queue</a></p>

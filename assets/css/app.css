@@ -394,14 +394,14 @@ html:not(.dark) #ad-native #carbonads .carbon-poweredby {
   flex-wrap: wrap;
 }
 .discover-count {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: -.21px;
-  color: #aaaaaa;
+  color: var(--text);
   margin: 0;
   white-space: nowrap;
 }
-html:not(.dark) .discover-count { color: var(--muted); }
+html:not(.dark) .discover-count { color: var(--text); }
 .announce-pill {
   display: inline-flex;
   align-items: center;
