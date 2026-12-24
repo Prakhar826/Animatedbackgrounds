@@ -2611,16 +2611,27 @@
   }
   initNewsletterSink();
 
-  // Site-wide GetUsers listing link (shared across all pages using the app shell).
-  if (!document.querySelector('footer[data-getusers-footer]')) {
-    const getUsersFooter = document.createElement('footer');
-    getUsersFooter.className = 'app-footer';
-    getUsersFooter.setAttribute('data-getusers-footer', '');
-    getUsersFooter.innerHTML = '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a><a href="https://dropyoururl.app/p/animatedbackgrounds?ref=piSrI5vBDluA0qO0" target="_blank" rel="noopener" title="Dropped on dropyoururl"><img src="https://dropyoururl.app/badge/piSrI5vBDluA0qO0.svg" alt="Dropped on dropyoururl" width="168" height="48" style="display:inline-block"></a>' +
-      (document.body.dataset.route === 'spa' && location.pathname === '/'
-        ? ''
-        : '<a href="https://lemonlaunch.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://lemonlaunch.dev/badge/lemonlaunch-badge-light.svg" alt="Featured on LemonLaunch" width="188" height="56" /></a>');
-    document.body.appendChild(getUsersFooter);
+  // Shared partner listings footer. The homepage contains the same badges in static HTML,
+  // so it remains complete even when JavaScript is unavailable.
+  if (!(document.body.dataset.route === 'spa' && location.pathname === '/') &&
+      !document.querySelector('footer[data-partner-badges]')) {
+    const partnerFooter = document.createElement('footer');
+    partnerFooter.className = 'app-footer partner-badges';
+    partnerFooter.setAttribute('data-partner-badges', '');
+    partnerFooter.style.justifyContent = 'center';
+    partnerFooter.style.alignItems = 'center';
+    partnerFooter.style.gap = '14px';
+    partnerFooter.style.flexWrap = 'wrap';
+    partnerFooter.innerHTML = [
+      '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a>',
+      '<a href="https://programmerneeds.com/tools/animated-backgrounds?utm_source=maker-site&amp;utm_medium=badge&amp;utm_campaign=animated-backgrounds" target="_blank" rel="noopener"><img src="https://programmerneeds.com/api/badge/animated-backgrounds?v=10" alt="Find Animated Backgrounds on ProgrammerNeeds" width="220" height="54"></a>',
+      '<a href="https://publishyoursaas.com/listing/animatedbackgrounds-me" target="_blank" rel="noopener" data-publishyoursaas-badge="animatedbackgrounds-me"><img src="https://publishyoursaas.com/publishyoursaas-badge.svg" alt="Animated Backgrounds is listed on publishyoursaas" width="240" height="60"></a>',
+      '<a href="https://dealmyapp.com/listings/animated-backgrounds" target="_blank" rel="noopener"><img src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg" alt="Listed on DealMyApp" width="200" height="40"></a>',
+      '<a href="https://dropyoururl.app/p/animatedbackgrounds?ref=piSrI5vBDluA0qO0" target="_blank" rel="noopener" title="Dropped on dropyoururl"><img src="https://dropyoururl.app/badge/piSrI5vBDluA0qO0.svg" alt="Dropped on dropyoururl" width="168" height="48" style="display:inline-block"></a>',
+      '<a href="https://lemonlaunch.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://lemonlaunch.dev/badge/lemonlaunch-badge-light.svg" alt="Featured on LemonLaunch" width="188" height="56"></a>',
+      '<a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured&#0032;on&#0032;neeed.directory" width="139" height="20"></a>'
+    ].join('');
+    document.body.appendChild(partnerFooter);
   }
 
   const route = document.body.dataset.route;
