@@ -2616,7 +2616,7 @@
     const getUsersFooter = document.createElement('footer');
     getUsersFooter.className = 'app-footer';
     getUsersFooter.setAttribute('data-getusers-footer', '');
-    getUsersFooter.innerHTML = '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a>';
+    getUsersFooter.innerHTML = '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a><a href="https://dropyoururl.app/p/animatedbackgrounds?ref=piSrI5vBDluA0qO0" target="_blank" rel="noopener" title="Dropped on dropyoururl"><img src="https://dropyoururl.app/badge/piSrI5vBDluA0qO0.svg" alt="Dropped on dropyoururl" width="168" height="48" style="display:inline-block"></a>';
     document.body.appendChild(getUsersFooter);
   }
 
