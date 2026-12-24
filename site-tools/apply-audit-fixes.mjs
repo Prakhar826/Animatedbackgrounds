@@ -81,6 +81,10 @@ for (const file of htmlFiles) {
 }
 
 let privacy = requiredFile(privacyFile, 'privacy policy');
+privacy = privacy.replace(
+  /<h2>View &amp; like counters<\\/h2><p>[\\s\\S]*?<\\/p>/i,
+  '<h2>View &amp; like counters</h2><p>To show how many times a background was viewed or liked, the site sends a counter request to the Abacus counter service. The public number shown on the site is an aggregate total and is not linked to a visitor account. As with other web requests, the counter provider may receive technical request metadata such as an IP address and user-agent to route, rate-limit and protect the request. No email address is sent with a counter request.</p>'
+);
 const privacyExtra = [
   "<h2>Controller and contact details</h2><p>The data controller for this website is Prakhar Tripathi, operator of AnimatedBackgrounds.me. For privacy questions or requests, contact <a href='mailto:owner@animatedbackgrounds.me'>owner@animatedbackgrounds.me</a>. No separate data protection officer has been appointed. Where a law requires a DPO, the appropriate contact details will be published here.</p>",
   "<h2>Purposes and legal bases</h2><p>We use information to operate and secure the site, provide previews and requested features, maintain aggregate popularity counts, respond to messages and deliver the newsletter. Where the GDPR applies, our bases are our legitimate interests in operating, securing and improving the site; your consent when you choose to subscribe or where consent is required for optional cookies or similar technologies; and steps taken at your request when you send a submission or support request. We do not require an email address to browse the background library. Newsletter subscriptions are optional.</p>",
