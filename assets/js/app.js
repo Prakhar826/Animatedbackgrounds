@@ -2611,17 +2611,13 @@
   }
   initNewsletterSink();
 
-  // Shared partner listings footer. The homepage contains the same links in static HTML.
-  if (!(document.body.dataset.route === 'spa' && location.pathname === '/') &&
-      !document.querySelector('footer[data-partner-badges]')) {
-    const partnerFooter = document.createElement('footer');
-    partnerFooter.className = 'app-footer partner-badges';
-    partnerFooter.setAttribute('data-partner-badges', '');
-    partnerFooter.style.justifyContent = 'center';
-    partnerFooter.style.alignItems = 'center';
-    partnerFooter.style.gap = '14px';
-    partnerFooter.style.flexWrap = 'wrap';
-    partnerFooter.innerHTML = [
+  // Add partner badges inside the existing footer (never create a second footer).
+  const existingFooter = document.querySelector('footer.app-footer');
+  if (existingFooter && !existingFooter.querySelector('[data-partner-badges]')) {
+    const badgeRow = document.createElement('div');
+    badgeRow.className = 'footer-badges';
+    badgeRow.setAttribute('data-partner-badges', '');
+    badgeRow.innerHTML = [
       '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a>',
       '<a href="https://programmerneeds.com/tools/animated-backgrounds?utm_source=maker-site&amp;utm_medium=badge&amp;utm_campaign=animated-backgrounds" target="_blank" rel="noopener"><img src="https://programmerneeds.com/api/badge/animated-backgrounds?v=10" alt="Find Animated Backgrounds on ProgrammerNeeds" width="220" height="54"></a>',
       '<a href="https://publishyoursaas.com/listing/animatedbackgrounds-me" target="_blank" rel="noopener" data-publishyoursaas-badge="animatedbackgrounds-me"><img src="https://publishyoursaas.com/publishyoursaas-badge.svg" alt="Animated Backgrounds is listed on publishyoursaas" width="240" height="60"></a>',
@@ -2631,7 +2627,7 @@
       '<a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured&#0032;on&#0032;neeed.directory" width="139" height="20"></a>',
       '<a href="https://macpip.com/apps/animated-bg?ref=badge"><img src="https://macpip.com/badge/animated-bg.svg" height="58" alt="Listed on MacPip"></a>'
     ].join('');
-    document.body.appendChild(partnerFooter);
+    existingFooter.appendChild(badgeRow);
   }
 
   const route = document.body.dataset.route;
