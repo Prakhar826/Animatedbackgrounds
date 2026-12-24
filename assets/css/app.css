@@ -1530,36 +1530,70 @@ html:not(.dark) .bg-meta h3 { color: var(--text); }
 }
 
 
-/* Partner listings stay inside the existing footer, below its copyright and nav. */
+/* Animated partner badge rail inside the existing footer. */
 .footer-badges {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
   flex: 1 0 100%;
   width: 100%;
   min-width: 0;
-  flex-wrap: wrap;
-  margin-top: 6px;
+  margin-top: 8px;
 }
-.footer-badges a {
-  display: inline-flex;
+.footer-badges__viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 0 8px;
+  mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 98%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 98%, transparent 100%);
+}
+.footer-badges__track {
+  display: flex;
+  width: max-content;
   align-items: center;
-  max-width: 100%;
-  line-height: 1.2;
+  animation: footerBadgeMarquee 42s linear infinite;
+  will-change: transform;
 }
-.footer-badges img {
+.footer-badges__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+.footer-badges__group a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+.footer-badges__group a:hover,
+.footer-badges__group a:focus-visible {
+  transform: translateY(-3px);
+}
+.footer-badges__group img {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: auto;
+  max-width: none;
+  max-height: 60px;
   object-fit: contain;
 }
+.footer-badges__viewport:hover .footer-badges__track,
+.footer-badges__viewport:focus-within .footer-badges__track {
+  animation-play-state: paused;
+}
+@keyframes footerBadgeMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 @media (max-width: 640px) {
-  .footer-badges {
-    justify-content: center;
-    gap: 10px;
-  }
-  .footer-badges img {
-    max-height: 54px;
-  }
+  .footer-badges__group { gap: 12px; padding-right: 12px; }
+  .footer-badges__group img { max-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-badges__viewport { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+  .footer-badges__track { animation: none; transform: none; }
+  .footer-badges__group[aria-hidden="true"] { display: none; }
 }
