@@ -253,6 +253,19 @@ jobs:
           grep -q 'https://animatedbackgrounds.me/free-tools/' "$DIST/sitemap.xml"
           echo "Verified tool pages and sitemap entries."
 
+      - name: Validate and apply audit, accessibility and policy improvements
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIST="$RUNNER_TEMP/animatedbackgrounds-site/dist"
+          node --check "$GITHUB_WORKSPACE/site-tools/apply-audit-fixes.mjs"
+          node "$GITHUB_WORKSPACE/site-tools/apply-audit-fixes.mjs" "$DIST"
+          test -s "$DIST/.well-known/security.txt"
+          grep -q '650+ Free Animated Backgrounds | Animated Backgrounds' "$DIST/index.html"
+          grep -q '<h1 class="discover-count">' "$DIST/index.html"
+          grep -q '<lastmod>' "$DIST/sitemap.xml"
+          echo "Audit patch passed build-time assertions."
+
       - name: Replace old published files with the fresh static build
         shell: bash
         run: |
