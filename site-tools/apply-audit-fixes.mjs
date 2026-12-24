@@ -161,7 +161,7 @@ const llmsTxt = [
   '- ' + site + '/ — homepage and featured animated backgrounds',
   '- ' + site + '/all/ — browse the background library',
   '- ' + site + '/popular/ — popular backgrounds',
-  '- ' + site + '/collection/ — themed background collections',
+  '- ' + site + '/collection/waves/ — an example themed background collection',
   '- ' + site + '/create/ — browser-based background studio',
   '- ' + site + '/gif/ — GIF background tool',
   '- ' + site + '/free-tools/ — free CSS and colour tools',
