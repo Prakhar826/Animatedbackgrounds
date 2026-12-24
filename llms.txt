@@ -1,0 +1,24 @@
+# Animated Backgrounds
+> A curated library of 650+ free animated backgrounds and browser-based CSS animation tools.
+
+AnimatedBackgrounds.me helps visitors discover and preview animated backgrounds made with CSS, Canvas, SVG and WebGL. Many previews link to work by independent creators; users should check each creator’s original licence before reusing a background.
+
+## Main pages
+- https://animatedbackgrounds.me/ — homepage and featured animated backgrounds
+- https://animatedbackgrounds.me/all/ — browse the background library
+- https://animatedbackgrounds.me/popular/ — popular backgrounds
+- https://animatedbackgrounds.me/collection/waves/ — an example themed background collection
+- https://animatedbackgrounds.me/create/ — browser-based background studio
+- https://animatedbackgrounds.me/gif/ — GIF background tool
+- https://animatedbackgrounds.me/free-tools/ — free CSS and colour tools
+- https://animatedbackgrounds.me/guide/ — usage guide
+- https://animatedbackgrounds.me/privacy-policy/ — privacy information
+- https://animatedbackgrounds.me/terms/ — terms of use
+- https://animatedbackgrounds.me/accessibility/ — accessibility statement
+- https://blog.animatedbackgrounds.me/ — articles and guides
+
+## Attribution and reuse
+Backgrounds may be authored by third parties. The presence of a preview does not grant reuse rights. Follow the original creator’s licence and the source platform’s terms.
+
+## Site contact
+- owner@animatedbackgrounds.me
