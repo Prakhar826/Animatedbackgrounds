@@ -2616,7 +2616,7 @@
     const getUsersFooter = document.createElement('footer');
     getUsersFooter.className = 'app-footer';
     getUsersFooter.setAttribute('data-getusers-footer', '');
-    getUsersFooter.innerHTML = '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a><a href="https://dropyoururl.app/p/animatedbackgrounds?ref=piSrI5vBDluA0qO0" target="_blank" rel="noopener" title="Dropped on dropyoururl"><img src="https://dropyoururl.app/badge/piSrI5vBDluA0qO0.svg" alt="Dropped on dropyoururl" width="168" height="48" style="display:inline-block"></a>';
+    getUsersFooter.innerHTML = '<a href="https://getusers.app" target="_blank" rel="noopener">Listed on GetUsers</a><a href="https://dropyoururl.app/p/animatedbackgrounds?ref=piSrI5vBDluA0qO0" target="_blank" rel="noopener" title="Dropped on dropyoururl"><img src="https://dropyoururl.app/badge/piSrI5vBDluA0qO0.svg" alt="Dropped on dropyoururl" width="168" height="48" style="display:inline-block"></a><a href="https://lemonlaunch.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://lemonlaunch.dev/badge/lemonlaunch-badge-light.svg" alt="Featured on LemonLaunch" width="188" height="56" /></a>';
     document.body.appendChild(getUsersFooter);
   }
 
