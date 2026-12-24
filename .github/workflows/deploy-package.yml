@@ -258,6 +258,7 @@ jobs:
         run: |
           set -euo pipefail
           DIST="$RUNNER_TEMP/animatedbackgrounds-site/dist"
+          node --check "$GITHUB_WORKSPACE/assets/js/app.js"
           node --check "$GITHUB_WORKSPACE/site-tools/apply-audit-fixes.mjs"
           node "$GITHUB_WORKSPACE/site-tools/apply-audit-fixes.mjs" "$DIST"
           test -s "$DIST/.well-known/security.txt"
