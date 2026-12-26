@@ -98,7 +98,7 @@ if (!home.includes('data-partner-badges')) {
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
 }
-if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"') || !home.includes('src="https://saasgrow.app/api/badge?type=featured&amp;style=light"')) {
+if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"') || !home.includes('src="https://saasgrow.app/api/badge?type=featured&style=light"')) {
   throw new Error('SaaSGrow badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
