@@ -88,6 +88,7 @@ if (!home.includes('data-partner-badges')) {
                   <a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured&#0032;on&#0032;neeed.directory" width="139" height="20"></a>
                   <a href="https://macpip.com/apps/animated-bg?ref=badge"><img src="https://macpip.com/badge/animated-bg.svg" height="58" alt="Listed on MacPip"></a>
                   <a href="https://ailaun.ch/projects/animated-backgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://ailaun.ch/ailaunch/images/badges/featured-on-light.svg" alt="Featured on AI Launch" style="height:44px;width:auto"/></a>
+                  <a href="https://saasgrow.app?ref=animatedbackgrounds.me" target="_blank" rel="noopener"><img src="https://saasgrow.app/api/badge?type=featured&style=light" alt="Animated Backgrounds on SaaSGrow" width="240" height="54" /></a>
                 </div>
               </div>
             </div>
@@ -96,6 +97,9 @@ if (!home.includes('data-partner-badges')) {
 }
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"') || !home.includes('src="https://saasgrow.app/api/badge?type=featured&amp;style=light"')) {
+  throw new Error('SaaSGrow badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
