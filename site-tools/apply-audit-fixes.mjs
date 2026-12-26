@@ -114,7 +114,6 @@ if (!home.includes('href="https://devhub.best/projects/animatedbackgrounds?utm_s
   const devHubBadge = '<a href="https://devhub.best/projects/animatedbackgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783239702078/53yqmim54zv/featured-on-light.svg" alt="Featured on DevHub" style="height:44px;width:auto"/></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + devHubBadge);
 }
-}
 // Keep Startup Fame in the generated static homepage badge rail too.
 if (!home.includes('href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me"')) {
   const badgeGroupOpen = '<div class="footer-badges__group">';
