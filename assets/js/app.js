@@ -2629,7 +2629,8 @@
         '<a href="https://ailaun.ch/projects/animated-backgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://ailaun.ch/ailaunch/images/badges/featured-on-light.svg" alt="Featured on AI Launch" style="height:44px;width:auto"/></a>',
         '<a href="https://saasgrow.app?ref=animatedbackgrounds.me" target="_blank" rel="noopener"><img src="https://saasgrow.app/api/badge?type=featured&style=light" alt="Animated Backgrounds on SaaSGrow" width="240" height="54" /></a>',
         '<a href="https://devhub.best/projects/animatedbackgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783239702078/53yqmim54zv/featured-on-light.svg" alt="Featured on DevHub" style="height:44px;width:auto"/></a>',
-        '<a href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me" target="_blank"><img src="https://startupfa.me/badge?t=classic&theme=default" alt="AnimatedBackgrounds - Featured on Startup Fame" width="171" height="54" /></a>'
+        '<a href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me" target="_blank"><img src="https://startupfa.me/badge?t=classic&theme=default" alt="AnimatedBackgrounds - Featured on Startup Fame" width="171" height="54" /></a>',
+        '<a href="https://findly.tools/animated-backgrounds?utm_source=animated-backgrounds&utm_medium=badge" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a>'
       ];
       badgeRow = document.createElement('div');
       badgeRow.className = 'footer-badges';
