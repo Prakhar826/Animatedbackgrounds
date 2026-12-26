@@ -114,6 +114,17 @@ if (!home.includes('href="https://devhub.best/projects/animatedbackgrounds?utm_s
   const devHubBadge = '<a href="https://devhub.best/projects/animatedbackgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783239702078/53yqmim54zv/featured-on-light.svg" alt="Featured on DevHub" style="height:44px;width:auto"/></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + devHubBadge);
 }
+}
+// Keep Startup Fame in the generated static homepage badge rail too.
+if (!home.includes('href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for Startup Fame.');
+  }
+  const startupFameBadge = '<a href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me" target="_blank"><img src="https://startupfa.me/badge?t=classic&theme=default" alt="AnimatedBackgrounds - Featured on Startup Fame" width="171" height="54" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + startupFameBadge);
+}
+
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
 }
@@ -122,6 +133,9 @@ if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"') || 
 }
 if (!home.includes('href="https://devhub.best/projects/animatedbackgrounds?utm_source=badge"') || !home.includes('src="https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783239702078/53yqmim54zv/featured-on-light.svg"')) {
   throw new Error('DevHub badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me"') || !home.includes('src="https://startupfa.me/badge?t=classic&theme=default"')) {
+  throw new Error('Startup Fame badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
