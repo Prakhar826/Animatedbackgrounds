@@ -141,6 +141,15 @@ if (!home.includes('href="https://nicklaunches.com/products/animated-backgrounds
   const nickLaunchesBadge = '<a href="https://nicklaunches.com/products/animated-backgrounds/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Animated Backgrounds on Nick Launches" width="244" height="56" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + nickLaunchesBadge);
 }
+// Keep EasyDoFollow in the generated static homepage badge rail too.
+if (!home.includes('href="https://easydofollow.dev/dev-tools/animated-backgrounds"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for EasyDoFollow.');
+  }
+  const easyDoFollowBadge = '<a href="https://easydofollow.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://easydofollow.dev/badge/easydofollow-badge-light.svg" alt="Featured on EasyDoFollow" width="188" height="56" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + easyDoFollowBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -159,6 +168,9 @@ if (!home.includes('href="https://findly.tools/animated-backgrounds?utm_source=a
 }
 if (!home.includes('href="https://nicklaunches.com/products/animated-backgrounds/"') || !home.includes('src="https://nicklaunches.com/badges/featured.png"')) {
   throw new Error('Nick Launches badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://easydofollow.dev/dev-tools/animated-backgrounds"') || !home.includes('src="https://easydofollow.dev/badge/easydofollow-badge-light.svg"')) {
+  throw new Error('EasyDoFollow badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
