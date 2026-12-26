@@ -2626,7 +2626,8 @@
         '<a href="https://lemonlaunch.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://lemonlaunch.dev/badge/lemonlaunch-badge-light.svg" alt="Featured on LemonLaunch" width="188" height="56"></a>',
         '<a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured&#0032;on&#0032;neeed.directory" width="139" height="20"></a>',
         '<a href="https://macpip.com/apps/animated-bg?ref=badge"><img src="https://macpip.com/badge/animated-bg.svg" height="58" alt="Listed on MacPip"></a>',
-        '<a href="https://ailaun.ch/projects/animated-backgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://ailaun.ch/ailaunch/images/badges/featured-on-light.svg" alt="Featured on AI Launch" style="height:44px;width:auto"/></a>'
+        '<a href="https://ailaun.ch/projects/animated-backgrounds?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://ailaun.ch/ailaunch/images/badges/featured-on-light.svg" alt="Featured on AI Launch" style="height:44px;width:auto"/></a>',
+        '<a href="https://saasgrow.app?ref=animatedbackgrounds.me" target="_blank" rel="noopener"><img src="https://saasgrow.app/api/badge?type=featured&style=light" alt="Animated Backgrounds on SaaSGrow" width="240" height="54" /></a>'
       ];
       badgeRow = document.createElement('div');
       badgeRow.className = 'footer-badges';
