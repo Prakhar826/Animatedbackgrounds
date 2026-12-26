@@ -168,6 +168,7 @@ if (!home.includes('href="https://startupbase.io/products/animated-backgrounds?u
   const startupBaseBadge = '<a href="https://startupbase.io/products/animated-backgrounds?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-dark" target="_blank" rel="noopener noreferrer"><img src="https://statics.startupbase.io/site/badges/launched-on-sb-dark.svg" alt="Launched on StartupBase" height="55" style="height:55px;width:auto;" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + startupBaseBadge);
 }
+// The wrapper intentionally preserves two separate linked destinations: Launch Llama and MCP Shelf.
 // Keep the Launch Llama / MCP Shelf badge block in the generated homepage rail.
 if (!home.includes('href="https://tools.launchllama.co/products/animated-backgrounds"')) {
   const badgeGroupOpen = '<div class="footer-badges__group">';
