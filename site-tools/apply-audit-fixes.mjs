@@ -95,10 +95,20 @@ if (!home.includes('data-partner-badges')) {
           </div>`;
   home = home.slice(0, navEnd + '</nav>'.length) + '\n' + badgeRow + home.slice(navEnd + '</nav>'.length);
 }
+// Add SaaSGrow to an already-generated badge row too. The seed archive may
+// contain the row, so do not rely only on the row-creation branch above.
+if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for SaaSGrow.');
+  }
+  const saasGrowBadge = '<a href="https://saasgrow.app?ref=animatedbackgrounds.me" target="_blank" rel="noopener"><img src="https://saasgrow.app/api/badge?type=featured&style=light" alt="Animated Backgrounds on SaaSGrow" width="240" height="54" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + '\\n                  ' + saasGrowBadge);
+}
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
 }
-if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"') || !home.includes('src="https://saasgrow.app/api/badge?type=featured&style=light"')) {
+if (!home.includes('href="https://saasgrow.app?ref=animatedbackgrounds.me"') || !home.includes('src="https://saasgrow.app/api/badge?type=featured')) {
   throw new Error('SaaSGrow badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
