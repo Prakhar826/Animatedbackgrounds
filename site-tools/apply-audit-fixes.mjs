@@ -178,6 +178,15 @@ if (!home.includes('href="https://tools.launchllama.co/products/animated-backgro
   const launchLlamaBadge = `<span style="display:inline-block;text-align:center;font-family:system-ui,sans-serif;line-height:1;"><a href="https://tools.launchllama.co/products/animated-backgrounds" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;"> <img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Launch Llama Tools" width="200" height="52" style="display:block;border:0;" /> </a><a href="https://mcpshelf.co/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:-2px;padding-top:0;font-size:7px;font-weight:600;color:#888;text-decoration:none;line-height:1;letter-spacing:0.02em;">Launch MCP</a></span>`;
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + launchLlamaBadge);
 }
+// Keep the VerifiedDR score badge in the generated static homepage rail.
+if (!home.includes('href="https://verifieddr.com/website/animatedbackgrounds-me"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for VerifiedDR.');
+  }
+  const verifiedDrBadge = '<a href="https://verifieddr.com/website/animatedbackgrounds-me" target="_blank"><img src="https://verifieddr.com/badge/animatedbackgrounds-me.svg?metric=truedr" alt="animatedbackgrounds.me · Website score" width="220" height="68" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + verifiedDrBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -208,6 +217,9 @@ if (!home.includes('href="https://startupbase.io/products/animated-backgrounds?u
 }
 if (!home.includes('href="https://tools.launchllama.co/products/animated-backgrounds"') || !home.includes('src="https://tools.launchllama.co/featured-badge.png?v=2"') || !home.includes('href="https://mcpshelf.co/?utm_source=badge&utm_medium=referral"') || !home.includes('Launch MCP')) {
   throw new Error('Launch Llama / MCP Shelf badge block is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://verifieddr.com/website/animatedbackgrounds-me"') || !home.includes('src="https://verifieddr.com/badge/animatedbackgrounds-me.svg?metric=truedr"')) {
+  throw new Error('VerifiedDR badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
