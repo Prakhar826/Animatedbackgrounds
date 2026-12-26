@@ -187,6 +187,15 @@ if (!home.includes('href="https://verifieddr.com/website/animatedbackgrounds-me"
   const verifiedDrBadge = '<a href="https://verifieddr.com/website/animatedbackgrounds-me" target="_blank"><img src="https://verifieddr.com/badge/animatedbackgrounds-me.svg?metric=truedr" alt="animatedbackgrounds.me · Website score" width="220" height="68" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + verifiedDrBadge);
 }
+// Keep Launchpadly's listed-on badge in the generated static homepage rail.
+if (!home.includes('href="https://launchpadly.co/startup/animated-backgrounds?ref=badge"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for Launchpadly.');
+  }
+  const launchpadlyBadge = '<a href="https://launchpadly.co/startup/animated-backgrounds?ref=badge" target="_blank" rel="noopener noreferrer" data-launchpadly-badge="animated-backgrounds" data-launchpadly-badge-variant="listed-on"><img src="https://launchpadly.co/embed/badges/startup/animated-backgrounds.svg?variant=listed-on" alt="Launchpadly Startup Directory" width="260" height="48" style="display:block;border:0;" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + launchpadlyBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -220,6 +229,9 @@ if (!home.includes('href="https://tools.launchllama.co/products/animated-backgro
 }
 if (!home.includes('href="https://verifieddr.com/website/animatedbackgrounds-me"') || !home.includes('src="https://verifieddr.com/badge/animatedbackgrounds-me.svg?metric=truedr"')) {
   throw new Error('VerifiedDR badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://launchpadly.co/startup/animated-backgrounds?ref=badge"') || !home.includes('src="https://launchpadly.co/embed/badges/startup/animated-backgrounds.svg?variant=listed-on"') || !home.includes('data-launchpadly-badge="animated-backgrounds"') || !home.includes('data-launchpadly-badge-variant="listed-on"')) {
+  throw new Error('Launchpadly badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
