@@ -123,6 +123,15 @@ if (!home.includes('href="https://startupfa.me/s/animatedbackgrounds?utm_source=
   const startupFameBadge = '<a href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me" target="_blank"><img src="https://startupfa.me/badge?t=classic&theme=default" alt="AnimatedBackgrounds - Featured on Startup Fame" width="171" height="54" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + startupFameBadge);
 }
+// Keep Findly.tools in the generated static homepage badge rail too.
+if (!home.includes('href="https://findly.tools/animated-backgrounds?utm_source=animated-backgrounds&utm_medium=badge"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for Findly.tools.');
+  }
+  const findlyBadge = '<a href="https://findly.tools/animated-backgrounds?utm_source=animated-backgrounds&utm_medium=badge" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + findlyBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -135,6 +144,9 @@ if (!home.includes('href="https://devhub.best/projects/animatedbackgrounds?utm_s
 }
 if (!home.includes('href="https://startupfa.me/s/animatedbackgrounds?utm_source=animatedbackgrounds.me"') || !home.includes('src="https://startupfa.me/badge?t=classic&theme=default"')) {
   throw new Error('Startup Fame badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://findly.tools/animated-backgrounds?utm_source=animated-backgrounds&utm_medium=badge"') || !home.includes('src="https://findly.tools/badges/findly-tools-badge-light.svg"')) {
+  throw new Error('Findly.tools badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
