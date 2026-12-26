@@ -196,6 +196,15 @@ if (!home.includes('href="https://launchpadly.co/startup/animated-backgrounds?re
   const launchpadlyBadge = '<a href="https://launchpadly.co/startup/animated-backgrounds?ref=badge" target="_blank" rel="noopener noreferrer" data-launchpadly-badge="animated-backgrounds" data-launchpadly-badge-variant="listed-on"><img src="https://launchpadly.co/embed/badges/startup/animated-backgrounds.svg?variant=listed-on" alt="Launchpadly Startup Directory" width="260" height="48" style="display:block;border:0;" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + launchpadlyBadge);
 }
+// Keep Launch Streak in the generated static homepage badge rail.
+if (!home.includes('href="https://launchstreak.dev/dev-tools/animated-backgrounds"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for Launch Streak.');
+  }
+  const launchStreakBadge = '<a href="https://launchstreak.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://launchstreak.dev/badge/launch-streak-badge-dark.svg" alt="Launched on Launch Streak" width="248" height="68" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + launchStreakBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -232,6 +241,9 @@ if (!home.includes('href="https://verifieddr.com/website/animatedbackgrounds-me"
 }
 if (!home.includes('href="https://launchpadly.co/startup/animated-backgrounds?ref=badge"') || !home.includes('src="https://launchpadly.co/embed/badges/startup/animated-backgrounds.svg?variant=listed-on"') || !home.includes('data-launchpadly-badge="animated-backgrounds"') || !home.includes('data-launchpadly-badge-variant="listed-on"')) {
   throw new Error('Launchpadly badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://launchstreak.dev/dev-tools/animated-backgrounds"') || !home.includes('src="https://launchstreak.dev/badge/launch-streak-badge-dark.svg"')) {
+  throw new Error('Launch Streak badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
