@@ -92,7 +92,10 @@ if (!home.includes('data-partner-badges')) {
               </div>
             </div>
           </div>`;
-  home = home.slice(0, navEnd + '</nav>'.length) + '\\n' + badgeRow + home.slice(navEnd + '</nav>'.length);
+  home = home.slice(0, navEnd + '</nav>'.length) + '\n' + badgeRow + home.slice(navEnd + '</nav>'.length);
+}
+if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
+  throw new Error('DealMyApp badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
