@@ -150,6 +150,15 @@ if (!home.includes('href="https://easydofollow.dev/dev-tools/animated-background
   const easyDoFollowBadge = '<a href="https://easydofollow.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://easydofollow.dev/badge/easydofollow-badge-light.svg" alt="Featured on EasyDoFollow" width="188" height="56" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + easyDoFollowBadge);
 }
+// Keep SaaSCity in the generated static homepage badge rail too.
+if (!home.includes('href="https://saascity.io"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for SaaSCity.');
+  }
+  const saaSCityBadge = '<a href="https://saascity.io" target="_blank" rel="noopener"><img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + saaSCityBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -171,6 +180,9 @@ if (!home.includes('href="https://nicklaunches.com/products/animated-backgrounds
 }
 if (!home.includes('href="https://easydofollow.dev/dev-tools/animated-backgrounds"') || !home.includes('src="https://easydofollow.dev/badge/easydofollow-badge-light.svg"')) {
   throw new Error('EasyDoFollow badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://saascity.io"') || !home.includes('src="https://saascity.io/badges/featured-dark.svg"')) {
+  throw new Error('SaaSCity badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
