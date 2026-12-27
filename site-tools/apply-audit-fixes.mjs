@@ -205,6 +205,15 @@ if (!home.includes('href="https://launchstreak.dev/dev-tools/animated-background
   const launchStreakBadge = '<a href="https://launchstreak.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://launchstreak.dev/badge/launch-streak-badge-dark.svg" alt="Launched on Launch Streak" width="248" height="68" /></a>';
   home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + launchStreakBadge);
 }
+// Keep VibeCodingList in the generated static homepage badge rail.
+if (!home.includes('href="https://vibecodinglist.com/projects/animated-backgrounds?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=animated-backgrounds"')) {
+  const badgeGroupOpen = '<div class="footer-badges__group">';
+  if (!home.includes(badgeGroupOpen)) {
+    throw new Error('Could not locate the existing homepage partner badge group for VibeCodingList.');
+  }
+  const vibeCodingListBadge = '<a href="https://vibecodinglist.com/projects/animated-backgrounds?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=animated-backgrounds" target="_blank" rel="noopener"><img src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png" alt="Featured on VibeCodingList" width="200" height="51" /></a>';
+  home = home.replace(badgeGroupOpen, badgeGroupOpen + ' ' + vibeCodingListBadge);
+}
 
 if (!home.includes('href="https://dealmyapp.com/listings/animated-backgrounds"') || !home.includes('src="https://dealmyapp.com/badges/listed-on-dealmyapp-light.svg"')) {
   throw new Error('DealMyApp badge is missing from generated homepage HTML.');
@@ -244,6 +253,9 @@ if (!home.includes('href="https://launchpadly.co/startup/animated-backgrounds?re
 }
 if (!home.includes('href="https://launchstreak.dev/dev-tools/animated-backgrounds"') || !home.includes('src="https://launchstreak.dev/badge/launch-streak-badge-dark.svg"')) {
   throw new Error('Launch Streak badge is missing from generated homepage HTML.');
+}
+if (!home.includes('href="https://vibecodinglist.com/projects/animated-backgrounds?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=animated-backgrounds"') || !home.includes('src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png"')) {
+  throw new Error('VibeCodingList badge is missing from generated homepage HTML.');
 }
 write(homeFile, home);
 
