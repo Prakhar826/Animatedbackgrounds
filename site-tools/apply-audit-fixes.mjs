@@ -276,8 +276,13 @@ if (!home.includes('href="https://vibecodinglist.com/projects/animated-backgroun
   throw new Error('VibeCodingList badge is missing from generated homepage HTML.');
 }
 home = home.replace(/<img\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>/gi, tag => {
-  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"write(homeFile, home);');
-  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"write(homeFile, home);');
+  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"$&');
+  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"$&');
+  return tag;
+});
+home = home.replace(/<img\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>/gi, tag => {
+  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"$&');
+  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"$&');
   return tag;
 });
 write(homeFile, home);
