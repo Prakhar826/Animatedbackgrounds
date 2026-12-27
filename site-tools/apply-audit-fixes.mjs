@@ -67,8 +67,8 @@ home = home.replace(/(<section class="section seo-intro" id="about-backgrounds">
 if (!seoIntroFound) throw new Error('Could not locate the homepage SEO introduction for the source note.');
 home = home.replace('CodePen authors — always check', 'CodePen authors. Always check');
 home = home.replace(/<img\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>/gi, tag => {
-  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"const firstThumb = home.indexOf('class="bg-thumb"');');
-  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"const firstThumb = home.indexOf('class="bg-thumb"');');
+  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"$&');
+  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"$&');
   return tag;
 });
 const firstThumb = home.indexOf('class="bg-thumb"');
