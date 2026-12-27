@@ -66,11 +66,6 @@ home = home.replace(/(<section class="section seo-intro" id="about-backgrounds">
   });
 if (!seoIntroFound) throw new Error('Could not locate the homepage SEO introduction for the source note.');
 home = home.replace('CodePen authors — always check', 'CodePen authors. Always check');
-home = home.replace(/<img\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>/gi, tag => {
-  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"$&');
-  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"$&');
-  return tag;
-});
 const firstThumb = home.indexOf('class="bg-thumb"');
 if (firstThumb >= 0) {
   const imgStart = home.indexOf('<img', firstThumb);
@@ -280,6 +275,11 @@ if (!home.includes('href="https://launchstreak.dev/dev-tools/animated-background
 if (!home.includes('href="https://vibecodinglist.com/projects/animated-backgrounds?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=animated-backgrounds"') || !home.includes('src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png"')) {
   throw new Error('VibeCodingList badge is missing from generated homepage HTML.');
 }
+home = home.replace(/<img\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>/gi, tag => {
+  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"write(homeFile, home);');
+  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"write(homeFile, home);');
+  return tag;
+});
 write(homeFile, home);
 
 const htmlFiles = walk(dist);
