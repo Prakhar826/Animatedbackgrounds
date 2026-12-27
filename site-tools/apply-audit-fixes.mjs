@@ -48,6 +48,29 @@ home = home.replace(/<section class="section" id="trending">/i,
   '<section class="section" id="trending"><h2 class="sr-only">Trending animated backgrounds</h2>');
 home = home.replace(/<h4 class="side-title">([\s\S]*?)<\/h4>/gi, '<p class="side-title">$1</p>');
 
+home = home.replace('<nav class="side-nav" id="side-nav">', '<nav class="side-nav" id="side-nav" aria-label="Explore backgrounds">');
+if (!home.includes('class="home-intro"')) {
+  home = home.replace(/(<h1 class="discover-count">[\s\S]*?<\/h1>)/i,
+    '$1\n        <p class="home-intro">Explore a hand-picked library of free animated backgrounds built with CSS, Canvas, and WebGL. Preview each effect, save favourites, and copy the code for your next project.</p>');
+}
+let seoIntroFound = false;
+home = home.replace(/(<section class="section seo-intro" id="about-backgrounds">)([\s\S]*?)(<\/section>)/i,
+  (match, open, body, close) => {
+    seoIntroFound = true;
+    body = body.replace('copy a single line of code — no signup', 'copy a single line of code. No signup');
+    body = body.replace('collections — they are pure', 'collections. They are pure');
+    if (!body.includes('class="source-note"')) {
+      body += '\n        <p class="source-note"><strong>Source and reuse notes:</strong> Many entries link to their original CodePen projects and creator profiles. Each creator sets their own license and reuse terms, so check the original project before using an effect.</p>';
+    }
+    return open + body + close;
+  });
+if (!seoIntroFound) throw new Error('Could not locate the homepage SEO introduction for the source note.');
+home = home.replace('CodePen authors — always check', 'CodePen authors. Always check');
+home = home.replace(/<img\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>/gi, tag => {
+  if (!/\bloading\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' loading="lazy"const firstThumb = home.indexOf('class="bg-thumb"');');
+  if (!/\bdecoding\s*=/.test(tag)) tag = tag.replace(/\/?>$/, ' decoding="async"const firstThumb = home.indexOf('class="bg-thumb"');');
+  return tag;
+});
 const firstThumb = home.indexOf('class="bg-thumb"');
 if (firstThumb >= 0) {
   const imgStart = home.indexOf('<img', firstThumb);

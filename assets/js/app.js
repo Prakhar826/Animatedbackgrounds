@@ -511,6 +511,7 @@
     const compact = document.documentElement.classList.contains('compact');
     return `<div class="discover-bar" id="hero-section">
         <h1 class="discover-count">Discover ${S.bgs.length} Free Animated Backgrounds</h1>
+        <p class="home-intro">Explore a hand-picked library of free animated backgrounds built with CSS, Canvas, and WebGL. Preview each effect, save favourites, and copy the code for your next project.</p>
         <a class="announce-pill" href="/create/" data-link>
           <span class="announce-tag"><i class="fa-solid fa-sparkles fa-wand-magic-sparkles"></i> Studio</span>
           <span>Design &amp; export custom CSS or GIF backgrounds free</span>
@@ -532,6 +533,13 @@
     const hiddenGemHTML = '<section class="section hidden-gems-section" id="hidden-gems">' +
       '<div class="section-head"><div><h2><i class="fa-solid fa-wand-magic-sparkles"></i> Hidden gems</h2><p>Three rotating picks from the quieter corners of the library</p></div><a class="see-all" href="/random/" data-link>Explore random <i class="fa-solid fa-arrow-right"></i></a></div>' +
       '<div class="bg-grid">' + gems.map(cardHTML).join('') + '</div></section>';
+    const homeEditorialHTML = '<section class="section seo-intro" id="about-backgrounds">' +
+      '<h2>Free animated backgrounds, motion backgrounds &amp; GIF backgrounds</h2>' +
+      '<p>Animated Backgrounds is a hand-picked library of ' + S.bgs.length + ' free <strong>animated backgrounds</strong>, <strong>motion backgrounds</strong> and <strong>moving backgrounds</strong> built with <strong>CSS animations</strong>, Canvas and WebGL. Preview each effect in your browser before copying its code. No signup, no paywall, no watermark.</p>' +
+      '<p>Looking for <strong>animated backgrounds CSS</strong>? Browse the <a href="/collection/gradient/" data-link>gradients</a>, <a href="/collection/waves/" data-link>waves</a> and <a href="/collection/patterns/" data-link>patterns</a> collections. Prefer <strong>HTML CSS backgrounds</strong>? Each detail page lists the relevant markup. Use the <a href="/gif/" data-link>GIF converter</a> when you need a still image or looping GIF.</p>' +
+      '<p>New here? Read <a href="/guide/" data-link>how to add an animated background to your site</a>, browse <a href="/popular/" data-link>popular background effects</a>, or open the <a href="/create/" data-link>background engine</a> to design your own.</p>' +
+      '<p class="source-note"><strong>Source and reuse notes:</strong> Many entries link to their original CodePen projects and creator profiles. Each creator sets their own license and reuse terms, so check the original project before using an effect.</p>' +
+    '</section>';
     view().innerHTML = `
       ${heroHTML()}
 
@@ -547,6 +555,8 @@
         <div class="bg-grid">${favs.map(cardHTML).join('')}</div></section>` : ''}
 
       ${hiddenGemHTML}
+
+      ${homeEditorialHTML}
 
       <section class="section" id="explore">
         <div class="section-head"><div><h2>Explore everything</h2><p>Most viewed backgrounds first · lower view counts follow</p></div>${sortSelect(exploreSort)}</div>
@@ -2658,6 +2668,10 @@
       existingFooter.appendChild(badgeRow);
     }
 
+    badgeRow.querySelectorAll('.footer-badges__group img').forEach(img => {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
     const track = badgeRow.querySelector('.footer-badges__track');
     const groups = track ? track.querySelectorAll('.footer-badges__group') : [];
     if (track && groups.length === 1) {

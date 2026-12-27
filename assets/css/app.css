@@ -165,7 +165,7 @@ html:not(.dark) .side-mode-switch .mode-tab.active { color: #111214; }
 .side-scroll::-webkit-scrollbar { display: none; }
 
 .side-title {
-  font-size: 13px; font-weight: 400; color: var(--text);
+  font-size: 14px; font-weight: 400; color: var(--text);
   margin: 0 0 8px 2px; letter-spacing: -.15px;
 }
 .side-divider { border-top: 1px dashed var(--pill-border); margin: 2px 0; opacity: .7; }
@@ -400,6 +400,15 @@ html:not(.dark) #ad-native #carbonads .carbon-poweredby {
   color: var(--text);
   margin: 0;
   white-space: nowrap;
+}
+.home-intro {
+  order: 1;
+  flex: 1 0 100%;
+  max-width: 72ch;
+  margin: -4px 0 2px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
 }
 html:not(.dark) .discover-count { color: var(--text); }
 .announce-pill {
@@ -763,7 +772,7 @@ html:not(.dark) .bg-meta h3 { color: var(--text); }
 .gif-result img { border-radius: 9px; max-width: 100%; height: auto; }
 .seo-intro { max-width: 78ch; }
 .seo-intro h2 { font-size: 16px; margin: 0 0 8px; }
-.seo-intro p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+.seo-intro p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .admin-help { margin: 0 0 16px; padding: 11px 14px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); }
 .admin-help p { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.55; }
 .link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--text); text-decoration: underline; cursor: pointer; }
@@ -1568,6 +1577,17 @@ html:not(.dark) .bg-meta h3 { color: var(--text); }
   line-height: 1.2;
   white-space: nowrap;
   transition: transform 180ms ease, opacity 180ms ease;
+}
+.footer-badges__group > span > a[href*="mcpshelf.co"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 24px;
+  margin-top: 4px !important;
+  padding: 8px;
+  box-sizing: border-box;
+  line-height: 1.2 !important;
 }
 .footer-badges__group a:hover,
 .footer-badges__group a:focus-visible {
