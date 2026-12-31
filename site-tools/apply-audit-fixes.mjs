@@ -445,7 +445,7 @@ if (!homepageHtml.includes(aatHref)) {
   <img src="https://www.aat.ee/images/badges/featured-badge-light.svg" alt="Featured on aat.ee" width="200" height="54" class="block dark:hidden" />
   <img src="https://www.aat.ee/images/badges/featured-badge-dark.svg" alt="Featured on aat.ee" width="200" height="54" class="hidden dark:block" />
 </a>`;
-  const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\s\S]*?)(<\/div>);
   if (!badgeGroupPattern.test(homepageHtml)) {
     throw new Error('Could not find the homepage footer badge group for aat.ee.');
   }
