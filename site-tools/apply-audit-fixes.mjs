@@ -478,7 +478,7 @@ if (!homepageHtml.includes('href="https://confettisaas.com/saas/animatedbackgrou
 const startupsLabHref = 'https://startupslab.site/product/animated-backgrounds';
 if (!homepageHtml.includes(startupsLabHref)) {
   const startupsLabBadge = '<a href="https://startupslab.site/product/animated-backgrounds" target="_blank"><img src="https://cdn.startupslab.site/site-images/logos/badges/badge-light.png" alt="Launched on Startups Lab" width="220" height="54" /></a>';
-  const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\s\S]*?)(<\/div>)/;
   if (!badgeGroupPattern.test(homepageHtml)) {
     throw new Error('Could not find the homepage footer badge group for Startups Lab.');
   }
