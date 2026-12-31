@@ -440,20 +440,21 @@ if (!homepageHtml.includes(showMySitesHref)) {
 
 // Keep the aat.ee light/dark featured badge in the generated static homepage rail.
 const aatHref = 'https://www.aat.ee/?ref=badge';
-if (!home.includes(aatHref)) {
+if (!homepageHtml.includes(aatHref)) {
   const aatBadge = `<a href="https://www.aat.ee/?ref=badge" target="_blank" rel="noopener" title="Featured on aat.ee">
   <img src="https://www.aat.ee/images/badges/featured-badge-light.svg" alt="Featured on aat.ee" width="200" height="54" class="block dark:hidden" />
   <img src="https://www.aat.ee/images/badges/featured-badge-dark.svg" alt="Featured on aat.ee" width="200" height="54" class="hidden dark:block" />
 </a>`;
   const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
-  if (!badgeGroupPattern.test(home)) {
+  if (!badgeGroupPattern.test(homepageHtml)) {
     throw new Error('Could not find the homepage footer badge group for aat.ee.');
   }
-  home = home.replace(badgeGroupPattern, (_, group, closingTag) => group + aatBadge + closingTag);
+  homepageHtml = homepageHtml.replace(badgeGroupPattern, (_, group, closingTag) => group + aatBadge + closingTag);
+  write(homeFile, homepageHtml);
 }
-if (!home.includes('href="https://www.aat.ee/?ref=badge"') ||
-    !home.includes('src="https://www.aat.ee/images/badges/featured-badge-light.svg"') ||
-    !home.includes('src="https://www.aat.ee/images/badges/featured-badge-dark.svg"')) {
+if (!homepageHtml.includes('href="https://www.aat.ee/?ref=badge"') ||
+    !homepageHtml.includes('src="https://www.aat.ee/images/badges/featured-badge-light.svg"') ||
+    !homepageHtml.includes('src="https://www.aat.ee/images/badges/featured-badge-dark.svg"')) {
   throw new Error('aat.ee badge is missing from generated homepage HTML.');
 }
 
