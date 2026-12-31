@@ -474,6 +474,22 @@ if (!homepageHtml.includes('href="https://confettisaas.com/saas/animatedbackgrou
   throw new Error('ConfettiSaaS badge is missing from generated homepage HTML.');
 }
 
+// Keep the Startups Lab launch badge in the generated static homepage rail.
+const startupsLabHref = 'https://startupslab.site/product/animated-backgrounds';
+if (!homepageHtml.includes(startupsLabHref)) {
+  const startupsLabBadge = '<a href="https://startupslab.site/product/animated-backgrounds" target="_blank"><img src="https://cdn.startupslab.site/site-images/logos/badges/badge-light.png" alt="Launched on Startups Lab" width="220" height="54" /></a>';
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
+  if (!badgeGroupPattern.test(homepageHtml)) {
+    throw new Error('Could not find the homepage footer badge group for Startups Lab.');
+  }
+  homepageHtml = homepageHtml.replace(badgeGroupPattern, (_, group, closingTag) => group + startupsLabBadge + closingTag);
+  write(homeFile, homepageHtml);
+}
+if (!homepageHtml.includes('href="https://startupslab.site/product/animated-backgrounds"') ||
+    !homepageHtml.includes('src="https://cdn.startupslab.site/site-images/logos/badges/badge-light.png"')) {
+  throw new Error('Startups Lab badge is missing from generated homepage HTML.');
+}
+
 const finalHome = requiredFile(homeFile, 'patched homepage');
 if (!/<h1\b/.test(finalHome)) throw new Error('Homepage must contain an H1 after audit patching.');
 if (!finalHome.includes('fetchpriority="high"')) throw new Error('Homepage LCP image did not receive high fetch priority.');
