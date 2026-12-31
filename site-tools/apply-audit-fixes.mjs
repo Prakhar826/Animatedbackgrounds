@@ -458,6 +458,22 @@ if (!homepageHtml.includes('href="https://www.aat.ee/?ref=badge"') ||
   throw new Error('aat.ee badge is missing from generated homepage HTML.');
 }
 
+// Keep the ConfettiSaaS badge in the generated static homepage rail.
+const confettiSaaSHref = 'https://confettisaas.com/saas/animatedbackgrounds-me?ref=badge';
+if (!homepageHtml.includes(confettiSaaSHref)) {
+  const confettiSaaSBadge = '<a href="https://confettisaas.com/saas/animatedbackgrounds-me?ref=badge" target="_blank" rel="noopener" aria-label="View Animated Backgrounds on ConfettiSaaS"><img src="https://confettisaas.com/badge-dark.svg" width="250" height="54" alt="Animated Backgrounds on ConfettiSaaS" loading="lazy" style="display:block" /></a>';
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
+  if (!badgeGroupPattern.test(homepageHtml)) {
+    throw new Error('Could not find the homepage footer badge group for ConfettiSaaS.');
+  }
+  homepageHtml = homepageHtml.replace(badgeGroupPattern, (_, group, closingTag) => group + confettiSaaSBadge + closingTag);
+  write(homeFile, homepageHtml);
+}
+if (!homepageHtml.includes('href="https://confettisaas.com/saas/animatedbackgrounds-me?ref=badge"') ||
+    !homepageHtml.includes('src="https://confettisaas.com/badge-dark.svg"')) {
+  throw new Error('ConfettiSaaS badge is missing from generated homepage HTML.');
+}
+
 const finalHome = requiredFile(homeFile, 'patched homepage');
 if (!/<h1\b/.test(finalHome)) throw new Error('Homepage must contain an H1 after audit patching.');
 if (!finalHome.includes('fetchpriority="high"')) throw new Error('Homepage LCP image did not receive high fetch priority.');
