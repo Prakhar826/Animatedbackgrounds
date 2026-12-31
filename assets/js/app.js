@@ -2626,8 +2626,7 @@
   const existingFooter = document.querySelector('footer.app-footer');
   if (existingFooter) {
     let badgeRow = existingFooter.querySelector('[data-partner-badges]');
-    if (!badgeRow) {
-      const badges = [
+    const badges = [
         "<a href=\"https://whatisnew.today/p/animated-backgrounds?ref=badge\"><img src=\"https://whatisnew.today/badge/animated-backgrounds.svg?theme=dark\" alt=\"Animated Backgrounds on What’s New Today\" width=\"172\" height=\"40\" loading=\"lazy\" decoding=\"async\"></a>",
         "<a href=\"https://ideakiln.com/ideas/animated-backgrounds\" target=\"_blank\" rel=\"noopener\"><img src=\"https://ideakiln.com/light.svg\" alt=\"Featured on Idea Kiln\" width=\"200\" height=\"54\" loading=\"lazy\" decoding=\"async\" /></a>",
         "<a href=\"https://dododirectory.com\" target=\"_blank\" rel=\"noopener\"><img src=\"https://dododirectory.com/badge-light.png\" alt=\"Featured on DodoDirectory\" width=\"200\" height=\"54\" loading=\"lazy\" decoding=\"async\" /></a>",
@@ -2677,6 +2676,7 @@
         '<a href="https://launchstreak.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://launchstreak.dev/badge/launch-streak-badge-dark.svg" alt="Launched on Launch Streak" width="248" height="68" /></a>',
         '<a href="https://vibecodinglist.com/projects/animated-backgrounds?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=animated-backgrounds" target="_blank" rel="noopener"><img src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png" alt="Featured on VibeCodingList" width="200" height="51" /></a>'
       ];
+    if (!badgeRow) {
       badgeRow = document.createElement('div');
       badgeRow.className = 'footer-badges';
       badgeRow.setAttribute('data-partner-badges', '');
@@ -2692,6 +2692,27 @@
       viewport.appendChild(track);
       badgeRow.appendChild(viewport);
       existingFooter.appendChild(badgeRow);
+    }
+
+    // Merge managed badges into an existing static rail too. The homepage is rebuilt
+    // from the deployment archive, so updating only the fallback list is not enough.
+    const badgeGroup = badgeRow.querySelector('.footer-badges__group');
+    if (badgeGroup) {
+      const existingBadgeHrefs = new Set(
+        Array.from(badgeGroup.querySelectorAll('a[href]'), link => link.getAttribute('href'))
+      );
+      const missingBadges = document.createDocumentFragment();
+      badges.forEach(markup => {
+        const template = document.createElement('template');
+        template.innerHTML = markup.trim();
+        const link = template.content.firstElementChild;
+        if (!link || link.tagName !== 'A') return;
+        const href = link.getAttribute('href');
+        if (!href || existingBadgeHrefs.has(href)) return;
+        existingBadgeHrefs.add(href);
+        missingBadges.appendChild(link);
+      });
+      badgeGroup.prepend(missingBadges);
     }
 
     badgeRow.querySelectorAll('.footer-badges__group img').forEach(img => {
