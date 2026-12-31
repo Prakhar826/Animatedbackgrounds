@@ -2628,7 +2628,7 @@
     let badgeRow = existingFooter.querySelector('[data-partner-badges]');
     const badges = [
         "<a href=\"https://whatisnew.today/p/animated-backgrounds?ref=badge\"><img src=\"https://whatisnew.today/badge/animated-backgrounds.svg?theme=dark\" alt=\"Animated Backgrounds on What’s New Today\" width=\"172\" height=\"40\" loading=\"lazy\" decoding=\"async\"></a>",
-        "<a href=\"https://ideakiln.com/ideas/animated-backgrounds\" target=\"_blank\" rel=\"noopener\"><img src=\"https://ideakiln.com/light.svg\" alt=\"Featured on Idea Kiln\" width=\"200\" height=\"54\" loading=\"lazy\" decoding=\"async\" /></a>",
+        "<a href=\"https://ideakiln.com/ideas/animated-backgrounds\" target=\"_blank\" rel=\"noopener\"><img src=\"https://ideakiln.com/dark.svg\" alt=\"Featured on Idea Kiln\" width=\"200\" height=\"54\" loading=\"lazy\" decoding=\"async\" /></a>",
         "<a href=\"https://dododirectory.com\" target=\"_blank\" rel=\"noopener\"><img src=\"https://dododirectory.com/badge-light.png\" alt=\"Featured on DodoDirectory\" width=\"200\" height=\"54\" loading=\"lazy\" decoding=\"async\" /></a>",
         "<a href=\"https://www.showmysites.com\" target=\"_blank\" rel=\"noopener\"><img src=\"https://www.showmysites.com/static/backlink/logo.webp\" alt=\"ShowMySites Badge\" width=\"40\" height=\"40\" loading=\"lazy\" decoding=\"async\" /></a>",
         "<a href=\"https://toolfio.com/item/animated-backgrounds-animatedbackgroundsme\" target=\"_blank\" rel=\"noopener\"><img src=\"https://toolfio.com/toolfio-light-badge.png\" alt=\"Featured on Toolfio\" width=\"200\" height=\"54\" loading=\"lazy\" decoding=\"async\" /></a>",
