@@ -462,7 +462,7 @@ if (!homepageHtml.includes('href="https://www.aat.ee/?ref=badge"') ||
 const confettiSaaSHref = 'https://confettisaas.com/saas/animatedbackgrounds-me?ref=badge';
 if (!homepageHtml.includes(confettiSaaSHref)) {
   const confettiSaaSBadge = '<a href="https://confettisaas.com/saas/animatedbackgrounds-me?ref=badge" target="_blank" rel="noopener" aria-label="View Animated Backgrounds on ConfettiSaaS"><img src="https://confettisaas.com/badge-dark.svg" width="250" height="54" alt="Animated Backgrounds on ConfettiSaaS" loading="lazy" style="display:block" /></a>';
-  const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\s\S]*?)(<\/div>)/;
   if (!badgeGroupPattern.test(homepageHtml)) {
     throw new Error('Could not find the homepage footer badge group for ConfettiSaaS.');
   }
