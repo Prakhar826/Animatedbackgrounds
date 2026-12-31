@@ -438,6 +438,25 @@ if (!homepageHtml.includes(showMySitesHref)) {
   write(homeFile, homepageHtml);
 }
 
+// Keep the aat.ee light/dark featured badge in the generated static homepage rail.
+const aatHref = 'https://www.aat.ee/?ref=badge';
+if (!home.includes(aatHref)) {
+  const aatBadge = `<a href="https://www.aat.ee/?ref=badge" target="_blank" rel="noopener" title="Featured on aat.ee">
+  <img src="https://www.aat.ee/images/badges/featured-badge-light.svg" alt="Featured on aat.ee" width="200" height="54" class="block dark:hidden" />
+  <img src="https://www.aat.ee/images/badges/featured-badge-dark.svg" alt="Featured on aat.ee" width="200" height="54" class="hidden dark:block" />
+</a>`;
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\\s\\S]*?)(<\\/div>)/;
+  if (!badgeGroupPattern.test(home)) {
+    throw new Error('Could not find the homepage footer badge group for aat.ee.');
+  }
+  home = home.replace(badgeGroupPattern, (_, group, closingTag) => group + aatBadge + closingTag);
+}
+if (!home.includes('href="https://www.aat.ee/?ref=badge"') ||
+    !home.includes('src="https://www.aat.ee/images/badges/featured-badge-light.svg"') ||
+    !home.includes('src="https://www.aat.ee/images/badges/featured-badge-dark.svg"')) {
+  throw new Error('aat.ee badge is missing from generated homepage HTML.');
+}
+
 const finalHome = requiredFile(homeFile, 'patched homepage');
 if (!/<h1\b/.test(finalHome)) throw new Error('Homepage must contain an H1 after audit patching.');
 if (!finalHome.includes('fetchpriority="high"')) throw new Error('Homepage LCP image did not receive high fetch priority.');
