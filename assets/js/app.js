@@ -2727,6 +2727,35 @@
       duplicateGroup.querySelectorAll('a').forEach(link => link.setAttribute('tabindex', '-1'));
       track.appendChild(duplicateGroup);
     }
+
+    // Apply the marquee at runtime as well as in app.css. This keeps the
+    // animation working on rebuilt pages even if an older stylesheet is cached.
+    // Reduced-motion users retain a manually scrollable, non-animated badge row.
+    if (track && !document.getElementById('ab-footer-badge-motion')) {
+      const motionStyle = document.createElement('style');
+      motionStyle.id = 'ab-footer-badge-motion';
+      motionStyle.textContent = `
+        @keyframes abFooterBadgeMarqueeFix {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .footer-badges__track {
+            animation: abFooterBadgeMarqueeFix 42s linear infinite !important;
+            will-change: transform;
+          }
+          .footer-badges__viewport:hover .footer-badges__track,
+          .footer-badges__viewport:focus-within .footer-badges__track {
+            animation-play-state: paused !important;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .footer-badges__viewport { overflow-x: auto !important; }
+          .footer-badges__track { animation: none !important; transform: none !important; }
+          .footer-badges__group[aria-hidden="true"] { display: none !important; }
+        }`;
+      document.head.appendChild(motionStyle);
+    }
   }
 
   const route = document.body.dataset.route;
