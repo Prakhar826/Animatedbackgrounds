@@ -424,6 +424,20 @@ updateSitemap(site + '/terms/', '0.3');
 updateSitemap(site + '/accessibility/', '0.3');
 write(sitemapFile, sitemap);
 
+// Keep the ShowMySites reciprocal backlink in the raw homepage HTML so backlink
+// verifiers can detect it without executing client-side JavaScript.
+let homepageHtml = requiredFile(homeFile, 'patched homepage');
+const showMySitesHref = 'https://www.showmysites.com';
+if (!homepageHtml.includes(showMySitesHref)) {
+  const showMySitesBadge = '<a href="https://www.showmysites.com" target="_blank" rel="noopener"><img src="https://www.showmysites.com/static/backlink/logo.webp" alt="ShowMySites Badge" width="40" height="40" loading="lazy" decoding="async"></a>';
+  const badgeGroupPattern = /(<div class="footer-badges__group">[\s\S]*?)(<\/div>)/;
+  if (!badgeGroupPattern.test(homepageHtml)) {
+    throw new Error('Could not find the homepage footer badge group for the ShowMySites backlink.');
+  }
+  homepageHtml = homepageHtml.replace(badgeGroupPattern, (_, group, closingTag) => group + showMySitesBadge + closingTag);
+  write(homeFile, homepageHtml);
+}
+
 const finalHome = requiredFile(homeFile, 'patched homepage');
 if (!/<h1\b/.test(finalHome)) throw new Error('Homepage must contain an H1 after audit patching.');
 if (!finalHome.includes('fetchpriority="high"')) throw new Error('Homepage LCP image did not receive high fetch priority.');
