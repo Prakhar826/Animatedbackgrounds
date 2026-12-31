@@ -500,7 +500,7 @@ if (missingFooterBadges.length) {
   if (groupStart < 0 || groupEnd < 0) {
     throw new Error('Could not locate the homepage footer badge group for additive badge restoration.');
   }
-  const restoredMarkup = missingFooterBadges.map(([, markup]) => markup).join('\\n');
+  const restoredMarkup = missingFooterBadges.map(([, markup]) => markup).join('');
   homepageHtml = homepageHtml.slice(0, groupEnd) + restoredMarkup + homepageHtml.slice(groupEnd);
   write(homeFile, homepageHtml);
 }
