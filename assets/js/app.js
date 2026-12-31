@@ -2675,7 +2675,8 @@
         '<a href="https://launchpadly.co/startup/animated-backgrounds?ref=badge" target="_blank" rel="noopener noreferrer" data-launchpadly-badge="animated-backgrounds" data-launchpadly-badge-variant="listed-on"><img src="https://launchpadly.co/embed/badges/startup/animated-backgrounds.svg?variant=listed-on" alt="Launchpadly Startup Directory" width="260" height="48" style="display:block;border:0;" /></a>',
         '<a href="https://launchstreak.dev/dev-tools/animated-backgrounds" target="_blank" rel="noopener"><img src="https://launchstreak.dev/badge/launch-streak-badge-dark.svg" alt="Launched on Launch Streak" width="248" height="68" /></a>',
         '<a href="https://vibecodinglist.com/projects/animated-backgrounds?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=animated-backgrounds" target="_blank" rel="noopener"><img src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png" alt="Featured on VibeCodingList" width="200" height="51" /></a>',
-        '<a href="https://ftify.com/?ref=badge" target="_blank" rel="noopener"><img src="https://ftify.com/badge" alt="Listed on Ftify" width="200" height="60" /></a>'
+        '<a href="https://ftify.com/?ref=badge" target="_blank" rel="noopener"><img src="https://ftify.com/badge" alt="Listed on Ftify" width="200" height="60" /></a>',
+        '<a href="https://www.submithunt.com" target="_blank"><img src="https://www.submithunt.com/badge-dark.svg" alt="Featured on Submit Hunt" width="240" height="66" /></a>',
       ];
     if (!badgeRow) {
       badgeRow = document.createElement('div');
